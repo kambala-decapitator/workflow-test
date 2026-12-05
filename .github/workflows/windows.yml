@@ -20,20 +20,20 @@ jobs:
       - run: |
           pipx install conan
           conan profile detect
-          # echo '
-          # [conf]
-          # tools.microsoft.bash:path=C:\msys64\usr\bin\bash.exe
-          # tools.microsoft.bash:subsystem=msys2
+          echo '
+          [conf]
+          tools.microsoft.bash:path=C:\msys64\usr\bin\bash.exe
+          tools.microsoft.bash:subsystem=msys2
           
-          # [platform_tool_requires]
-          # cmake/3.31.6
-          # ninja/1.13.2
-          # strawberryperl/5.32.1
+          [platform_tool_requires]
+          cmake/3.31.6
+          ninja/1.13.2
+          strawberryperl/5.32.1
 
-          # [replace_tool_requires]
-          # cmake/*: cmake/3.31.6
-          # ninja/*: ninja/1.13.2
-          # strawberryperl/*: strawberryperl/5.32.1' >> $(conan profile path default)
+          [replace_tool_requires]
+          cmake/*: cmake/3.31.6
+          ninja/*: ninja/1.13.2
+          strawberryperl/*: strawberryperl/5.32.1' >> $(conan profile path default)
 
           echo 'core.graph:compatibility_mode=optimized' >> ~/.conan2/global.conf
 
@@ -52,7 +52,7 @@ jobs:
       - run: |
           env | sort
           set -x
-          PIPX_HOME_BASH=$(sed -E 's|^([A-Za-z]):|/\L\1|; s|\|/|g' <<<"$PIPX_HOME")
+          PIPX_HOME_BASH=$(sed -E 's|^([A-Za-z]):|/\L\1|; s|\\|/|g' <<<"$PIPX_HOME")
           conan graph info --requires onnxruntime/1.18.1 --format=json --build=missing \
             | $PIPX_HOME_BASH/venvs/conan/bin/python -c 'print("asd")' # 'import json, sys; print(json.load(sys.stdin))'
 
