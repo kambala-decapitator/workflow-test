@@ -18,7 +18,7 @@ jobs:
       #       -y "D:\build\pdb;D:\build\bin" \
       #       -c ".sympath; .reload /f; !analyze -v; ~* kv; lm; q"
       - run: |
-          pip install conan
+          pipx install conan
           conan profile detect
           echo '
           [conf]
@@ -51,7 +51,7 @@ jobs:
 
       - run: |
           conan graph info --requires onnxruntime/1.18.1 --format=json --build=missing \
-            | python -c 'import json, sys; print(json.load(sys.stdin))'
+            | $PIPX_HOME/venvs/conan/bin/python -c 'import json, sys; print(json.load(sys.stdin))'
 
       # - uses: actions/checkout@v6
 
