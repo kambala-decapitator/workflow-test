@@ -50,8 +50,11 @@ jobs:
       #     sparse-checkout: recipes/libvpx
 
       - run: |
+          env | sort
+          set -x
+          PIPX_HOME_BASH=$(sed -E 's|^([A-Za-z]):|/\L\1|; s|\|/|g' <<<"$PIPX_HOME")
           conan graph info --requires onnxruntime/1.18.1 --format=json --build=missing \
-            | $PIPX_HOME/venvs/conan/bin/python -c 'print("asd")' # 'import json, sys; print(json.load(sys.stdin))'
+            | $PIPX_HOME_BASH/venvs/conan/bin/python -c 'print("asd")' # 'import json, sys; print(json.load(sys.stdin))'
 
       # - uses: actions/checkout@v6
 
