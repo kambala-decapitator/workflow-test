@@ -35,6 +35,8 @@ jobs:
           ninja/*: ninja/1.13.2
           strawberryperl/*: strawberryperl/5.32.1' >> $(conan profile path default)
 
+          echo 'core.graph:compatibility_mode=optimized' >> ~/.conan2/global.conf
+
       # - run: |
       #     C:\msys64\usr\bin\bash.exe -l -c "pacman -S base-devel gcc --noconfirm"
       #   shell: cmd
@@ -48,7 +50,8 @@ jobs:
       #     sparse-checkout: recipes/libvpx
 
       - run: |
-          conan graph info --requires onnxruntime/1.18.1 --format=json --build=missing
+          conan graph info --requires onnxruntime/1.18.1 --format=json --build=missing \
+            | python -c 'import json, sys; print(json.load(sys.stdin))'
 
       # - uses: actions/checkout@v6
 
