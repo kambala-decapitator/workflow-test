@@ -7,33 +7,33 @@ on:
 jobs:
   build:
     # runs-on: windows-latest
-    runs-on: windows-2025-vs2026
+    runs-on: windows-11-vs2026-arm
     defaults:
       run:
         shell: bash
     steps:
-      - run: |
-          "/c/Program Files (x86)/Windows Kits/10/Debuggers/cdb.exe" \
-            -z crash.dmp \
-            -y "D:\build\pdb;D:\build\bin" \
-            -c ".sympath; .reload /f; !analyze -v; ~* kv; lm; q"
       # - run: |
-      #     pip install conan
-      #     conan profile detect
-      #     echo '
-      #     [conf]
-      #     #tools.microsoft.bash:path=C:\msys64\usr\bin\bash.exe
-      #     #tools.microsoft.bash:subsystem=msys2
+      #     "/c/Program Files (x86)/Windows Kits/10/Debuggers/cdb.exe" \
+      #       -z crash.dmp \
+      #       -y "D:\build\pdb;D:\build\bin" \
+      #       -c ".sympath; .reload /f; !analyze -v; ~* kv; lm; q"
+      - run: |
+          pip install conan
+          conan profile detect
+          echo '
+          [conf]
+          #tools.microsoft.bash:path=C:\msys64\usr\bin\bash.exe
+          #tools.microsoft.bash:subsystem=msys2
           
-      #     [platform_tool_requires]
-      #     cmake/3.31.6
-      #     ninja/1.13.2
-      #     strawberryperl/5.32.1
+          [platform_tool_requires]
+          cmake/3.31.6
+          ninja/1.13.2
+          strawberryperl/5.32.1
 
-      #     [replace_tool_requires]
-      #     cmake/*: cmake/3.31.6
-      #     ninja/*: ninja/1.13.2
-      #     strawberryperl/*: strawberryperl/5.32.1' >> $(conan profile path default)
+          [replace_tool_requires]
+          cmake/*: cmake/3.31.6
+          ninja/*: ninja/1.13.2
+          strawberryperl/*: strawberryperl/5.32.1' >> $(conan profile path default)
 
       # - run: |
       #     C:\msys64\usr\bin\bash.exe -l -c "pacman -S base-devel gcc --noconfirm"
@@ -47,9 +47,8 @@ jobs:
       #     path: cci
       #     sparse-checkout: recipes/libvpx
 
-      # - run: |
-      #     conan create cci/recipes/libvpx/all --version 1.16.0 -b missing -c 'tools.microsoft.bash:path=C:\msys64\usr\bin\bash.exe' -c 'tools.microsoft.bash:subsystem=msys2'
-      #     # conan install --require nasm/2.16.01 -b 'nasm/*'
+      - run: |
+          conan graph info --requires onnxruntime/1.18.1 --format=json --build=missing
 
       # - uses: actions/checkout@v6
 
