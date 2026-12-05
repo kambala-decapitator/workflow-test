@@ -50,8 +50,8 @@ jobs:
       #     sparse-checkout: recipes/libvpx
 
       - run: |
-          conan graph info --requires onnxruntime/1.18.1 --format=json --build=missing | cat # \
-            # | $PIPX_HOME/venvs/conan/bin/python -c 'import json, sys; print(json.load(sys.stdin))'
+          conan graph info --requires onnxruntime/1.18.1 --format=json --build=missing \
+            | $PIPX_HOME/venvs/conan/bin/python -c 'print("asd")' # 'import json, sys; print(json.load(sys.stdin))'
 
       # - uses: actions/checkout@v6
 
