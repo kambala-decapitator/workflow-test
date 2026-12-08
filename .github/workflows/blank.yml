@@ -16,7 +16,7 @@ jobs:
       - name: flac
         run: |
           curl -L https://github.com/xiph/flac/releases/download/1.5.0/flac-1.5.0.tar.xz | tar -xf - --xz
-          cmake -S flac* -B build -G Ninja -D CMAKE_CXX_STANDARD=20 \
+          cmake -S flac* -B build -G Ninja -D CMAKE_CXX_STANDARD=20 -D CMAKE_CXX_STDLIB_MODULES_JSON= \
             -D BUILD_PROGRAMS=OFF -D BUILD_EXAMPLES=OFF -D BUILD_TESTING=OFF -D BUILD_DOCS=OFF -D WITH_OGG=OFF \
             -D ANDROID_ABI=armeabi-v7a -D ANDROID_PLATFORM=android-21 --toolchain $ANDROID_NDK_LATEST_HOME/build/cmake/android.toolchain.cmake
           cmake --build build
