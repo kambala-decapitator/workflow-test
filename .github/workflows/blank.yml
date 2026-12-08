@@ -15,4 +15,5 @@ jobs:
 
       - name: flac
         run: |
-          conan install -of 1 --require sdl_mixer/3.2.0 -b missing -b sdl_mixer/3.2.0 -c tools.system.package_manager:mode=install
+          conan install -of 1 --require sdl_mixer/3.2.0 -b missing -b sdl_mixer/3.2.0 \
+            -c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True
