@@ -8,12 +8,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - run: |
+          ls -l $ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/darwin-x86_64/share/libc++/v1
+          exit 1
+
       - name: conan
         run: |
           pip install conan
           conan profile detect
 
-      - name: flac
+      - name: sdl_mixer
         run: |
           conan install -of 1 --require sdl_mixer/3.2.0 -b missing -b sdl_mixer/3.2.0 \
             -c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True
