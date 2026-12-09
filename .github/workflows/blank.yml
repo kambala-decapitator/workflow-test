@@ -9,7 +9,7 @@ jobs:
 
     steps:
       - run: |
-          ls -l $ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/darwin-x86_64/share/libc++/v1
+          ls -l $ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/*/share/libc++/v1
           exit 1
 
       - name: conan
