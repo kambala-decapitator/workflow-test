@@ -16,6 +16,10 @@ jobs:
         run: |
           pip install conan
           conan profile detect
+          echo '
+          core.graph:compatibility_mode=optimized
+          tools.files.download:retry=50
+          ' >> ~/.conan2/global.conf
 
       - name: sdl_mixer
         run: |
