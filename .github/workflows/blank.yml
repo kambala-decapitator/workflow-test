@@ -23,5 +23,10 @@ jobs:
 
       - name: sdl_mixer
         run: |
+          echo '
+          [replace_requires]
+          fontconfig/*: fontconfig/2.15.0
+          ' > fontconfig
           conan install -of 1 --require sdl_mixer/3.2.0 -b missing -o 'sdl*:shared=True' \
+            -pr default -pr fontconfig \
             -c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True
