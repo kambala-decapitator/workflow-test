@@ -26,7 +26,7 @@ jobs:
           echo '
           [replace_requires]
           wayland/*: wayland/1.24.0
-          ' > fontconfig
+          ' > replace_requires
           conan install -of 1 --require sdl_mixer/3.2.0 -b missing -o 'sdl*:shared=True' \
-            -pr default -pr fontconfig \
+            -pr default -pr replace_requires \
             -c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True
