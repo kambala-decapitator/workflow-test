@@ -23,10 +23,15 @@ jobs:
 
       - name: sdl_mixer
         run: |
+          # echo '
+          # [replace_requires]
+          # wayland/*: wayland/1.24.0
+          # ' > replace_requires
           echo '
-          [replace_requires]
-          wayland/*: wayland/1.24.0
-          ' > replace_requires
-          conan install -of 1 --require sdl_mixer/3.2.0 -b missing -o 'sdl*:shared=True' \
-            -pr default -pr replace_requires \
+          [requires]
+          sdl/[^3.4.0]#fe421775c8e1866eb22a3ba23ef8fd62
+          sdl_mixer/[^3.2.0]
+          ' > conanfile.txt
+          conan install -of 1 -b missing -o 'sdl*:shared=True' \
+            -pr default \
             -c tools.system.package_manager:mode=install -c tools.system.package_manager:sudo=True
